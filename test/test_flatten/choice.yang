@@ -1,0 +1,48 @@
+module choice {
+  yang-version 1.1;
+  namespace "urn:example:choice";
+  prefix ch;
+
+  choice mode {
+    case simple {
+      leaf name {
+        type string;
+      }
+    }
+    leaf id {
+      type uint32;
+    }
+  }
+
+  container filter {
+    list entry {
+      key "id";
+      leaf id {
+        type uint32;
+      }
+      container action {
+        choice action {
+          case accept {
+            leaf rate {
+              type uint32;
+            }
+          }
+          container drop {
+            leaf log {
+              type boolean;
+            }
+          }
+        }
+        choice outer {
+          case a {
+            choice inner {
+              leaf b {
+                type string;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
