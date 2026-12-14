@@ -1,0 +1,22 @@
+module inventory {
+  yang-version 1.1;
+  namespace "http://foo.com/inventory";
+  prefix inventory;
+
+  container inventory {
+    list interface-link {
+      list interface {
+        key "id";
+
+        leaf id {
+          must "deref(../id)/../role != 'access'" {
+            error-message "Oh no!";
+          }
+          type leafref {
+            path "deref(../type)/../id";
+          }
+        }
+      }
+    }
+  }
+}
