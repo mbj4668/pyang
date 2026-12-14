@@ -203,7 +203,7 @@ def chk_xpath_function(ctx, mod, pos, initial, node, func, args):
                 # not a leafref;
                 type_ = tgt.search_one('type')
                 if (type_ is None or
-                    not isinstance(type_.i_type_spec,
+                    not isinstance(getattr(type_, 'i_type_spec', None),
                                    types.InstanceIdentifierTypeSpec)):
                     err_add(ctx.errors, pos, 'XPATH_DEREF_TARGET', tgt)
                 tgt = None
