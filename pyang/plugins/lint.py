@@ -9,6 +9,7 @@ import optparse
 
 from pyang import plugin
 from pyang import statements
+from pyang import syntax
 from pyang import error
 from pyang import grammar
 from pyang.error import err_add
@@ -206,6 +207,7 @@ _required_substatements = {
     'leaf-list':(('description',), "RFC 8407: 4.14"),
     'list':(('description',), "RFC 8407: 4.14"),
     'choice':(('description',), "RFC 8407: 4.14"),
+    'anydata':(('description',), "RFC 9907: 4.14"),
     'anyxml':(('description',), "RFC 8407: 4.14"),
     }
 
@@ -221,6 +223,11 @@ def v_chk_default(ctx, stmt):
                 (stmt.keyword, stmt.arg))
 
 def v_chk_required_substmt(ctx, stmt):
+    if stmt.keyword == 'anydata':
+        # Apply the new rule only to revisions after RFC 9907 publication.
+        rev = stmt.i_orig_module.i_latest_revision
+        if not rev or not syntax.chk_date_arg(rev) or rev <= '2026-03-15':
+            return
     if stmt.keyword in _required_substatements:
         (required, s) = _required_substatements[stmt.keyword]
         for r in required:

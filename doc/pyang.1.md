@@ -518,6 +518,10 @@ The *lint* option validates that the module follows the generic
 conventions and rules given in **RFC 8407**.  In
 addition, it checks that the module is in canonical order.
 
+For modules and submodules whose latest revision is after 2026-03-15,
+**anydata** requires a **description** as specified in
+**RFC 9907**, Section 4.14.
+
 Options for the *lint* checker:
 
 **-\-lint-namespace-prefix** *prefix*
