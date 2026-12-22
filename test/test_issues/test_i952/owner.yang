@@ -1,0 +1,13 @@
+module owner {
+  yang-version 1.1;
+  namespace "urn:owner";
+  prefix o;
+  include part;
+
+  augment "/o:root" {
+    leaf valid { type string; }
+  }
+  augment "/o:payload/o:msg" {
+    leaf invalid { type string; }
+  }
+}

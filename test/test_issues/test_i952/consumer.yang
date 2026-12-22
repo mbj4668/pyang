@@ -1,0 +1,10 @@
+module consumer {
+  yang-version 1.1;
+  namespace "urn:consumer";
+  prefix c;
+  import templates { prefix t; }
+
+  augment "/t:ydata/t:msg" {
+    leaf extended { type uint16; }
+  }
+}

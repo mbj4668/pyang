@@ -2747,7 +2747,12 @@ def find_target_node(ctx, stmt, is_augment=False):
 
     if stmt.parent.keyword in ('module', 'submodule') or is_absolute:
         # find the first node
-        node = search_child(module.i_children, module.i_modulename, identifier)
+        children = module.i_children
+        if stmt.keyword == 'augment':
+            # RESTCONF data templates are outside the schema tree.
+            children = (c for c in children
+                        if c.keyword != ('ietf-restconf', 'yang-data'))
+        node = search_child(children, module.i_modulename, identifier)
         if not is_submodule_included(stmt, node):
             node = None
         if node is None:

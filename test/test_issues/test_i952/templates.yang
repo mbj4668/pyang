@@ -1,0 +1,19 @@
+module templates {
+  yang-version 1.1;
+  namespace "urn:templates";
+  prefix t;
+  import ietf-restconf { prefix rc; }
+
+  grouping body {
+    container msg { leaf version { type uint8; } }
+  }
+  rc:yang-data ydata {
+    uses body {
+      augment "msg" { leaf local { type string; } }
+    }
+  }
+  container root;
+  augment "/t:root" {
+    leaf valid { type string; }
+  }
+}

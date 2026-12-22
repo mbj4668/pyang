@@ -1,0 +1,3 @@
+example.yang:15: error: NODE_NOT_FOUND
+consumer.yang:7: error: NODE_NOT_FOUND
+owner.yang:10: error: NODE_NOT_FOUND
