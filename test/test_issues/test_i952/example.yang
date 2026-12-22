@@ -1,0 +1,18 @@
+module example {
+  yang-version 1.1;
+  namespace "urn:example";
+  prefix e;
+  import ietf-restconf { prefix rc; }
+
+  grouping body {
+    container msg { leaf version { type uint8; } }
+  }
+  rc:yang-data ydata {
+    uses body {
+      augment "msg" { leaf local { type string; } }
+    }
+  }
+  augment "/e:ydata/e:msg" {
+    leaf extended { type uint16; }
+  }
+}

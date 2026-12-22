@@ -1,0 +1,10 @@
+submodule part {
+  yang-version 1.1;
+  belongs-to owner { prefix o; }
+  import ietf-restconf { prefix rc; }
+
+  rc:yang-data payload {
+    container msg;
+  }
+  container root;
+}
