@@ -1,0 +1,16 @@
+module ietf-example {
+  yang-version 1.1;
+  namespace "urn:ietf:params:xml:ns:yang:ietf-example";
+  prefix ex;
+  organization "Example";
+  contact "Example";
+  description "Test anydata descriptions.";
+  revision 2026-03-16 {
+    description "New revision.";
+    reference "Example";
+  }
+  anydata payload;
+  anydata documented {
+    description "Documented payload.";
+  }
+}

@@ -1,0 +1,1 @@
+ietf-example.yang:12: error: LINT_MISSING_REQUIRED_SUBSTMT

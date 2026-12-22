@@ -1,0 +1,12 @@
+submodule ietf-child {
+  yang-version 1.1;
+  belongs-to ietf-example { prefix ex; }
+  organization "Example";
+  contact "Example";
+  description "Test the submodule revision.";
+  revision 2026-03-16 {
+    description "New revision.";
+    reference "Example";
+  }
+  anydata child;
+}
